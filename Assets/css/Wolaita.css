@@ -1,0 +1,229 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+    --primary:#2563eb;
+    --secondary:#06b6d4;
+    --accent:#f97316;
+    --dark:#0f172a;
+    --light:#f8fafc;
+    --text:#334155;
+    --shadow:0 10px 25px rgba(0,0,0,0.15);
+    --radius:15px;
+    --transition:all 0.3s ease;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#e0f2fe,#f8fafc);
+    color:var(--text);
+    line-height:1.7;
+}
+
+/* Navigation */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:center;
+    gap:2rem;
+    padding:1rem;
+    background:rgba(15,23,42,0.9);
+    backdrop-filter:blur(10px);
+    box-shadow:var(--shadow);
+}
+
+nav li{
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    position:relative;
+    transition:var(--transition);
+}
+
+nav a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:3px;
+    background:var(--accent);
+    left:0;
+    bottom:-5px;
+    transition:var(--transition);
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+nav a:hover{
+    color:var(--secondary);
+}
+
+/* Main Heading */
+
+h1{
+    text-align:center;
+    font-size:4rem;
+    margin-top:2rem;
+    color:var(--dark);
+    animation:fadeIn 1.2s ease;
+}
+
+h1 b{
+    color:var(--primary);
+}
+
+h2{
+    margin:2rem auto 1rem;
+    width:90%;
+    max-width:1000px;
+    color:var(--primary);
+    border-left:5px solid var(--accent);
+    padding-left:15px;
+}
+
+/* About Section */
+
+body > p{
+    max-width:1000px;
+    margin:auto;
+    padding:1.5rem;
+    background:white;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+}
+
+body > p:hover{
+    transform:translateY(-5px);
+}
+
+mark{
+    background:var(--accent);
+    color:white;
+    padding:3px 8px;
+    border-radius:5px;
+}
+
+/* Tourist Attractions */
+
+ul{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+}
+
+ul li{
+    list-style:none;
+    font-size:1.3rem;
+    font-weight:600;
+    color:var(--dark);
+    margin-top:2rem;
+}
+
+/* Details */
+
+details{
+    margin:1rem 0;
+    background:white;
+    padding:1rem;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+summary{
+    cursor:pointer;
+    font-weight:600;
+    color:var(--primary);
+}
+
+/* Images */
+
+img{
+    display:block;
+    width:100%;
+    max-width:850px;
+    height:350px;
+    object-fit:cover;
+    margin:1rem auto 2rem;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+}
+
+img:hover{
+    transform:scale(1.03);
+}
+
+/* Footer */
+
+footer{
+    margin-top:4rem;
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:2rem;
+}
+
+footer p{
+    font-size:1.2rem;
+    margin-bottom:1rem;
+}
+
+footer a{
+    color:var(--secondary);
+    text-decoration:none;
+    font-weight:600;
+}
+
+footer a:hover{
+    color:var(--accent);
+}
+
+/* Animation */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Responsive Design */
+
+@media(max-width:768px){
+
+    nav{
+        flex-wrap:wrap;
+        gap:1rem;
+    }
+
+    h1{
+        font-size:2.5rem;
+    }
+
+    img{
+        height:250px;
+    }
+
+    body > p{
+        width:95%;
+    }
+}
