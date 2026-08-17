@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Wolaita</title>
+    <style>
+        :root {
+            --primary: #1b6b4a;
+            --primary-dark: #114430;
+            --accent: #e8b93d;
+            --bg: #f4f1ea;
+            --text: #2b2b2b;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(160deg, var(--bg) 0%, #e9e3d5 100%);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 3rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            text-align: center;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+            animation: fadeSlideDown 0.8s ease-out;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 0.8rem auto 2.5rem;
+            border-radius: 2px;
+        }
+
+        .container { max-width: 780px; margin: 0 auto; }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeSlideUp 0.7s ease-out forwards;
+        }
+
+        section:nth-of-type(1) { animation-delay: 0.15s; }
+        section:nth-of-type(2) { animation-delay: 0.35s; }
+        section:nth-of-type(3) { animation-delay: 0.55s; }
+
+        section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before { content: "📌"; font-size: 1.2rem; }
+
+        .culture-heading::before { content: "🎉"; }
+
+        p { font-size: 1.05rem; color: #444; }
+
+        dl {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            gap: 0.6rem 1rem;
+        }
+
+        dt {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        dd {
+            color: #444;
+        }
+
+        strong.highlight {
+            background: linear-gradient(120deg, rgba(232,185,61,0.35) 0%, rgba(232,185,61,0.35) 100%);
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeSlideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            section { padding: 1.4rem 1.5rem; }
+            h1 { font-size: 2rem; }
+            dl { grid-template-columns: 1fr; }
+            dt { margin-top: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <h1>About Wolaita</h1>
+    <div class="container">
+        <section>
+            <p>
+                Wolaita is a culturally rich area in southern Ethiopia, known for its history,
+                traditions, agriculture, and vibrant communities. The administrative center is
+                <strong class="highlight">Wolaita Sodo</strong>, one of the fastest-growing cities
+                in the region.
+            </p>
+        </section>
+
+        <section>
+            <h2>Key Facts</h2>
+            <dl>
+                <dt>Location</dt>
+                <dd>Southern Ethiopia</dd>
+                <dt>Main City</dt>
+                <dd>Wolaita Sodo</dd>
+                <dt>Language</dt>
+                <dd>Wolaita (Wolayttatto Doona)</dd>
+                <dt>Economy</dt>
+                <dd>Primarily agriculture, trade, and small businesses</dd>
+                <dt>Popular Crops</dt>
+                <dd>Enset (false banana), maize, sweet potatoes, and coffee</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2 class="culture-heading">Culture</h2>
+            <p>
+                The Wolaita people are known for their strong cultural identity, traditional music,
+                colorful dances, and community values. Cultural festivals often feature traditional
+                clothing, songs, and dances that have been passed down through generations.
+            </p>
+        </section>
+    </div>
+</body>
+</html>
